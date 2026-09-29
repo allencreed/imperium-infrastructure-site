@@ -2,7 +2,7 @@
   var CONFIG = {
     brand: 'Imperium Infrastructure Partners',
     email: 'sheldon.rollins@icloud.com',
-    phone: '(470) 427-4128',
+    phone: '(404) 302-7038',
     address: '125 Brown Street, Atlanta, GA 30349',
     hours: 'Mon–Fri 8am–5pm',
     area: 'Southeast USA (GA, AL, TN, NC, SC, FL)',

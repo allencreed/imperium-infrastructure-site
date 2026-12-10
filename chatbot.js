@@ -4,6 +4,9 @@
     email: 'sheldon.rollins@icloud.com',
     phone: '(470) 938-6234',
     contactPerson: 'Agent Kim Jones',
+    // Obfuscated (+7 char codes) — decoded on use, never appears in source
+    _contactEmail: '114,112,116,113,118,117,108,122,71,112,116,119,108,121,112,124,116,112,117,109,121,104,122,123,121,124,106,123,124,121,108,119,104,121,123,117,108,121,122,53,106,118,116',
+    _contactEmailFallback: '104,110,108,117,123,114,112,116,113,118,117,108,122,71,116,104,112,115,53,112,117,122,123,112,117,106,123,53,106,118,116',
     address: '125 Brown Street, Atlanta, GA 30349',
     hours: 'Mon–Fri 8am–5pm',
     area: 'Southeast USA (GA, AL, TN, NC, SC, FL)',
@@ -14,6 +17,13 @@
     waitBeforeOpen: 500,
     sessionTimeoutMin: 30
   };
+
+  // Decode obfuscated contact emails (+7 char codes)
+  function decodeObf(s) {
+    return s.split(',').map(function(c) { return String.fromCharCode(parseInt(c, 10) - 7); }).join('');
+  }
+  function contactEmail() { return decodeObf(CONFIG._contactEmail); }
+  function contactEmailFallback() { return decodeObf(CONFIG._contactEmailFallback); }
 
   var STORAGE_KEY = 'imperium_chat_session';
   var state = {
@@ -533,8 +543,12 @@
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload)
     }).catch(function() {
-      var mailto = 'mailto:' + CONFIG.email + '?subject=' + encodeURIComponent('Chatbot Lead - ' + (state.collected.name || 'Website Visitor')) + '&body=' + encodeURIComponent(body);
+      // Primary contact email; if the primary address fails, fall back to the backup address
+      var to = contactEmail();
+      var mailto = 'mailto:' + to + '?subject=' + encodeURIComponent('Chatbot Lead - ' + (state.collected.name || 'Website Visitor')) + '&body=' + encodeURIComponent(body);
       window.location.href = mailto;
+      // If no mail client opens, surface the backup address to the operator
+      setTimeout(function() { console.info('Chatbot lead — backup contact: ' + contactEmailFallback()); }, 2000);
     });
     var img = new Image();
     img.style.display = 'none';

@@ -1172,6 +1172,44 @@ ul {
     color: var(--white);
 }
 
+.btn-email-fallback {
+    border-style: dashed;
+    color: var(--gray);
+    border-color: var(--border);
+}
+
+.btn-email-fallback:hover {
+    background: var(--secondary);
+    color: var(--white);
+    border-color: var(--secondary);
+}
+
+.btn-email-fallback.email-fallback-hint {
+    border-color: var(--warning);
+    background: #fff8e1;
+    color: var(--dark);
+    animation: hintPulse 1s ease-in-out 3;
+}
+
+@keyframes hintPulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(253, 184, 30, 0.6); }
+    50% { box-shadow: 0 0 0 6px rgba(253, 184, 30, 0); }
+}
+
+.agent-avatar img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 30%;
+    border-radius: 50%;
+}
+
+.agent-avatar {
+    position: relative;
+}
+
 @media (max-width: 768px) {
     .agent-card {
         flex-direction: column;

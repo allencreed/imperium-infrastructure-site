@@ -20,8 +20,8 @@ module.exports = async (req, res) => {
 
   try {
     const { data, error } = await resend.emails.send({
-      from: 'Imperium Infrastructure <onboarding@resend.dev>',
-      to: ['sheldon.rollins@icloud.com'],
+      from: 'Imperium Infrastructure <kimjones@imperiuminfrastructurepartners.com>',
+      to: ['sheldon.rollins@icloud.com', 'kimjones@imperiuminfrastructurepartners.com'],
       replyTo: replyTo || 'sheldon.rollins@icloud.com',
       subject: subject,
       ...(html ? { html } : { text: body }),

@@ -109,7 +109,7 @@ export const seed = action({
           name: "admin",
           email: adminEmail,
           company: "Imperium Infrastructure Partners",
-          phone: "(404) 302-7038",
+          phone: "(470) 938-6234",
           role: "admin",
           isApproved: true,
         },

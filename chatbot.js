@@ -2,7 +2,8 @@
   var CONFIG = {
     brand: 'Imperium Infrastructure Partners',
     email: 'sheldon.rollins@icloud.com',
-    phone: '(404) 302-7038',
+    phone: '(470) 938-6234',
+    contactPerson: 'Agent Kim Jones',
     address: '125 Brown Street, Atlanta, GA 30349',
     hours: 'Mon–Fri 8am–5pm',
     area: 'Southeast USA (GA, AL, TN, NC, SC, FL)',
@@ -228,7 +229,7 @@
       return;
     }
 
-    var greeting = getTimeGreeting() + "! Welcome to " + CONFIG.brand + ". 👋\n\nI'm your virtual assistant. I can help you with maintenance services, partnership info, or answer any questions you have. How can I assist you today?";
+    var greeting = getTimeGreeting() + "! Welcome to " + CONFIG.brand + ". 👋\n\nI'm your virtual assistant. When you're ready to speak with a person, you'll be connected with " + CONFIG.contactPerson + ", your dedicated contact. I can help you with maintenance services, partnership info, or answer any questions you have. How can I assist you today?";
 
     if (hasSession && state.collected.name) {
       greeting = "Welcome back, " + state.collected.name + "! 😊 How can I help you today?";
@@ -291,7 +292,7 @@
       setImmediate(function () { renderInputField(); });
     } else if (opt === 'No Thanks, I\'ll Reach Out') {
       state.step = 'farewell';
-      say("No problem at all! You can reach us anytime at " + CONFIG.phone + " or email " + CONFIG.email + ". Have a great day! 😊");
+      say("No problem at all! You can reach " + CONFIG.contactPerson + " anytime at " + CONFIG.phone + ". Have a great day! 😊");
     } else if (opt === 'Yes, Open the Form') {
       window.open('vendor-prequalification.html', '_blank');
       state.step = 'farewell';
@@ -443,7 +444,7 @@
         setImmediate(function () { renderInputField(); });
       } else {
         state.step = 'farewell';
-        say("No problem! Feel free to reach out anytime at " + CONFIG.phone + " or " + CONFIG.email + ". Have a great day! 😊");
+        say("No problem! Feel free to reach out to " + CONFIG.contactPerson + " anytime at " + CONFIG.phone + ". Have a great day! 😊");
       }
       return;
     }
@@ -467,7 +468,7 @@
     showTyping(function () {
       var systemPrompt = "You are a friendly, professional virtual assistant for " + CONFIG.brand + ", a commercial property maintenance and facility solutions company serving " + CONFIG.area + ". ";
       systemPrompt += "Services: " + CONFIG.services.join(', ') + ". ";
-      systemPrompt += "Phone: " + CONFIG.phone + ", Email: " + CONFIG.email + ", Hours: " + CONFIG.hours + ". ";
+      systemPrompt += "Phone: " + CONFIG.phone + ", Contact person: " + CONFIG.contactPerson + ", Hours: " + CONFIG.hours + ". ";
       systemPrompt += "Address: " + CONFIG.address + ". ";
       systemPrompt += "Keep responses concise (1-3 sentences). Be warm and professional. Encourage them to schedule a consultation or share contact info if they have a specific need. Don't make up pricing.";
 

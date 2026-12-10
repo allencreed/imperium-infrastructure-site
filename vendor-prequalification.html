@@ -15,7 +15,7 @@
         "@context": "https://schema.org",
         "@type": "LocalBusiness",
         "name": "Imperium Infrastructure Partners",
-        "telephone": "+14043027038",
+        "telephone": "+14709386234",
         "email": "info@imperiuminfrastructurepartners.com",
         "address": {
             "@type": "PostalAddress",
@@ -274,6 +274,109 @@
         .form-group.error .error-msg {
             display: block;
         }
+
+        /* ============================================
+           CONTACT PERSON SEGMENT
+           ============================================ */
+        .contact-person-section {
+            padding: 28px 0 4px;
+        }
+        .contact-person-section .section-label {
+            display: block;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #0071bc;
+            margin-bottom: 6px;
+        }
+        .contact-person-section h2 {
+            font-size: 1.35rem;
+            margin-bottom: 16px;
+            color: #112e51;
+        }
+        .agent-card {
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+            padding: 24px 28px;
+            background: #f7f7f7;
+            border: 1px solid #d6d7d9;
+            border-left: 4px solid #0071bc;
+            border-radius: 8px;
+        }
+        .agent-avatar {
+            flex-shrink: 0;
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: #112e51;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.15rem;
+            letter-spacing: 1px;
+        }
+        .agent-name {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #112e51;
+            margin: 0 0 2px;
+        }
+        .agent-role {
+            display: block;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #0071bc;
+        }
+        .agent-welcome {
+            margin: 8px 0 14px;
+            color: #5b616b;
+            line-height: 1.6;
+        }
+        .agent-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .btn-agent-phone,
+        .btn-email-agent {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 18px;
+            border-radius: 4px;
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            border: 1px solid #112e51;
+            transition: background 0.2s, color 0.2s;
+        }
+        .btn-agent-phone {
+            background: #112e51;
+            color: #fff;
+        }
+        .btn-agent-phone:hover {
+            background: #205493;
+        }
+        .btn-email-agent {
+            background: #fff;
+            color: #0071bc;
+            border-color: #0071bc;
+        }
+        .btn-email-agent:hover {
+            background: #0071bc;
+            color: #fff;
+        }
+        @media (max-width: 600px) {
+            .agent-card { flex-direction: column; align-items: center; text-align: center; }
+            .agent-actions { justify-content: center; }
+        }
     </style>
 </head>
 <body>
@@ -295,9 +398,9 @@
                 </a>
             </div>
             <div class="header-right">
-                <a href="tel:4043027038" class="header-contact">
+                <a href="tel:4709386234" class="header-contact">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
-                    (404) 302-7038
+                    (470) 938-6234
                 </a>
                 <a href="index.html#contact" class="btn-header">Request Quote</a>
                 <a href="vendor-prequalification.html" class="btn-vendor">Become a Vendor</a>
@@ -339,6 +442,30 @@
             <p>Subcontractor Pre-Qualification for Commercial Projects &mdash; Imperium Infrastructure Partners</p>
             <p class="form-welcome">Thank you for your interest in joining our vendor network. Please complete all sections below so we can properly evaluate your qualifications. Fields marked with <span class="required-star">*</span> are required.</p>
         </div>
+
+        <!-- Contact Person Segment -->
+        <section class="contact-person-section">
+            <span class="section-label">Your Contact Person</span>
+            <h2>Speak With Agent Kim Jones</h2>
+            <div class="agent-card">
+                <div class="agent-avatar" aria-hidden="true">KJ</div>
+                <div class="agent-info">
+                    <p class="agent-name">Agent Kim Jones</p>
+                    <span class="agent-role">Client Relations Agent</span>
+                    <p class="agent-welcome">Hi, I'm Kim — your dedicated point of contact at Imperium Infrastructure Partners. Reach out anytime and I'll personally coordinate the right team for your property needs.</p>
+                    <div class="agent-actions">
+                        <a href="tel:4709386234" class="btn-agent-phone">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                            (470) 938-6234
+                        </a>
+                        <button type="button" class="btn-email-agent" data-obf="104,110,108,117,123,114,112,116,113,118,117,108,122,71,116,104,112,115,53,112,117,122,123,112,117,106,123,53,106,118,116">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                            Email Kim Jones
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
 
         <!-- Progress Bar -->
         <div class="progress-wrapper">
@@ -561,7 +688,7 @@
                 <div class="footer-col">
                     <h4>Contact</h4>
                     <ul>
-                        <li><a href="tel:4043027038">(404) 302-7038</a></li>
+                        <li><a href="tel:4709386234">(470) 938-6234</a></li>
                         <li><a href="mailto:info@imperiuminfrastructurepartners.com">info@imperiuminfrastructurepartners.com</a></li>
                         <li>125 Brown Street</li>
                         <li>Atlanta, GA 30349</li>
@@ -581,6 +708,19 @@
     </footer>
 
     <script>
+        /* ============================================
+           CONTACT PERSON EMAIL (OBFUSCATED)
+           ============================================ */
+        document.addEventListener('DOMContentLoaded', function() {
+            document.querySelectorAll('.btn-email-agent').forEach(function(btn) {
+                btn.addEventListener('click', function() {
+                    var codes = this.getAttribute('data-obf').split(',');
+                    var addr = codes.map(function(c) { return String.fromCharCode(parseInt(c, 10) - 7); }).join('');
+                    window.location.href = 'mailto:' + addr + '?subject=' + encodeURIComponent('Hello Agent Kim Jones');
+                });
+            });
+        });
+
         var tradeQuestions = {
             Striping: [
                 { id: 'ts1', label: 'Which striping materials do you regularly install (thermoplastic, waterborne paint, epoxy, preformed tape), and do you own the application equipment for each?' },

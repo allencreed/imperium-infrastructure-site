@@ -1,5 +1,5 @@
 {
-  "name": "business-services-company",
+  "name": "imperium-infrastructure-site",
   "version": "1.0.0",
   "description": "",
   "main": "index.js",
@@ -8,16 +8,16 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/allencreed/Business-Services-Company.git"
+    "url": "git+https://github.com/allencreed/imperium-infrastructure-site.git"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "commonjs",
   "bugs": {
-    "url": "https://github.com/allencreed/Business-Services-Company/issues"
+    "url": "https://github.com/allencreed/imperium-infrastructure-site/issues"
   },
-  "homepage": "https://github.com/allencreed/Business-Services-Company#readme",
+  "homepage": "https://github.com/allencreed/imperium-infrastructure-site#readme",
   "dependencies": {
     "@playwright/test": "^1.60.0",
     "playwright": "^1.60.0",

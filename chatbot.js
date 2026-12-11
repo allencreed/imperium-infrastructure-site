@@ -10,7 +10,7 @@
     address: '125 Brown Street, Atlanta, GA 30349',
     hours: 'Mon–Fri 8am–5pm',
     area: 'Southeast USA (GA, AL, TN, NC, SC, FL)',
-    services: ['Parking Lot Maintenance & Striping', 'HVAC Service & Repair', 'Janitorial & Cleaning', 'Commercial Painting', 'Safety & Compliance', 'Vendor Coordination'],
+    services: ['Parking Lot Maintenance & Striping', 'HVAC Service & Repair', 'Janitorial & Cleaning', 'Commercial Painting', 'Safety & Compliance', 'Turnkey Program Management'],
     groqKey: window.IMPERIUM_GROQ_KEY || '',
     groqModel: 'llama-3.3-70b-versatile',
     gaProperty: '443015703',
@@ -233,7 +233,7 @@
       var afterHoursGreeting = getTimeGreeting() + "! Thanks for visiting " + CONFIG.brand + ". 👋\n\nWe're currently outside our business hours (" + CONFIG.hours + " ET), but I can still help! Leave a message and we'll get back to you first thing tomorrow.";
       setImmediate(function () {
         addMessage(afterHoursGreeting, 'bot');
-        renderQuickReplies(['I Need Maintenance Services', 'I Want to Become a Partner', 'I Have a Question']);
+        renderQuickReplies(['Request a Property / Project Quote', '24/7 Emergency Facility Support', 'Apply as a Certified Field Partner']);
         state.step = 'intent';
       });
       return;
@@ -266,14 +266,21 @@
 
   // ===== Option Handling =====
   function handleOption(opt) {
-    if (opt === 'I Need Maintenance Services') {
+    if (opt === 'Request a Property / Project Quote' || opt === 'I Need Maintenance Services') {
       state.step = 'property_type';
       state.collected.intent = 'maintenance';
       say('We provide comprehensive commercial maintenance across the Southeast! What type of property do you need service for?');
       setImmediate(function () {
         renderQuickReplies(['Commercial', 'Retail', 'Office', 'Industrial', 'Multi-Family', 'Not Sure']);
       });
-    } else if (opt === 'I Want to Become a Partner') {
+    } else if (opt === '24/7 Emergency Facility Support') {
+      state.collected.intent = 'emergency';
+      state.step = 'question';
+      say('Critical issue? Call our 24/7 dispatch line now at ' + CONFIG.phone + ' for immediate mobilization. If you can wait a moment, describe the emergency below and we\'ll prioritize it right away.');
+      setImmediate(function () {
+        renderInputField();
+      });
+    } else if (opt === 'Apply as a Certified Field Partner' || opt === 'I Want to Become a Partner') {
       state.collected.intent = 'partner';
       handlePartner();
     } else if (opt === 'I Have a Question') {
@@ -294,7 +301,7 @@
       state.collected.services = state.collected.services || [];
       if (!state.collected.services.includes(opt)) state.collected.services.push(opt);
       state.step = 'ask_name';
-      say("Excellent choice! I'd love to connect you with our team. What's your name?");
+      say("Excellent choice! Our team will take it from here. What's your name?");
       setImmediate(function () { renderInputField(); });
     } else if (opt === 'Yes, Schedule a Call') {
       state.step = 'schedule_date';
@@ -309,7 +316,7 @@
       say("I've opened the pre-qualification form in a new tab. If you need help filling it out, I'm right here!");
     } else if (opt === 'Tell Me More') {
       state.step = 'partner_more';
-      say("We partner with qualified vendors across " + CONFIG.area + " in parking lot striping, painting, HVAC, janitorial services, and more. We handle client relationships, scheduling, and payments — you focus on the work.");
+      say("We partner with certified field crews across " + CONFIG.area + " in parking lot striping, painting, HVAC, janitorial services, and more. We handle client relationships, scheduling, and payments — you focus on the work.");
       setImmediate(function () {
         renderQuickReplies(['Yes, Open the Form', 'I Have a Question First']);
       });
@@ -332,7 +339,7 @@
 
   function handlePartner() {
     state.step = 'partner_offer';
-    $say("We're always looking for qualified vendors and partners across " + CONFIG.area + "!\n\nWould you like to fill out our pre-qualification form to get started?");
+    $say("We're always looking for qualified field partners across " + CONFIG.area + "!\n\nWould you like to fill out our pre-qualification form to get started?");
     setImmediate(function () {
       renderQuickReplies(['Yes, Open the Form', 'Tell Me More']);
     });
@@ -467,7 +474,7 @@
     } else {
       say("Thanks for sharing! Is there anything else I can help you with?");
       setImmediate(function () {
-        renderQuickReplies(['I Need Maintenance Services', 'I Want to Become a Partner', 'No, That\'s All']);
+        renderQuickReplies(['Request a Property / Project Quote', '24/7 Emergency Facility Support', 'No, That\'s All']);
       });
       state.step = 'intent';
     }
@@ -569,7 +576,7 @@
       if (state.step !== 'farewell') {
         addMessage("Before you go! 🛑 I'm still here if you have any questions about our maintenance services or partnership opportunities. Can I help?", 'bot');
         state.step = 'exit_intent';
-        renderQuickReplies(['I Need Maintenance Services', 'I Want to Become a Partner', 'I Have a Question', 'No Thanks']);
+        renderQuickReplies(['Request a Property / Project Quote', '24/7 Emergency Facility Support', 'Apply as a Certified Field Partner', 'No Thanks']);
       }
     });
   }

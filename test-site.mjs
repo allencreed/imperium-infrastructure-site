@@ -96,7 +96,7 @@ async function run() {
 
   await test('Services section titles present', async () => {
     await page.goto(BASE, { waitUntil: 'networkidle' });
-    const expected = ['Commercial Painting', 'Safety & Compliance', 'Vendor Coordination', 'Janitorial and Cleaning Services', 'Parking Lot Maintenance and Striping', 'HVAC Service and Repair'];
+    const expected = ['Commercial Painting', 'Safety & Regulatory Compliance', 'Turnkey Program Management', 'Janitorial & Facility Hygiene', 'Parking Lot Maintenance & Striping', 'HVAC Service & Preventive Maintenance'];
     for (const title of expected) {
       const el = page.locator('.service-body h3', { hasText: title });
       const count = await el.count();
